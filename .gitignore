@@ -1,0 +1,7 @@
+﻿clean_env/
+__pycache__/
+.vscode/
+data/raw/Disease and symptoms dataset.csv
+data/symptom_mapping/Disease and symptoms dataset.csv
+data/raw/allopathic_medicines.csv
+data/symptom_mapping/allopathic_medicines.csv

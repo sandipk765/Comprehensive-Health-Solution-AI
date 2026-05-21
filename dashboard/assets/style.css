@@ -1,0 +1,313 @@
+/* ============================================================
+   Comprehensive Health AI — Premium Dark Theme
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Mono:wght@400;700&family=Inter:wght@300;400;500;600&display=swap');
+
+/* ── Variables ─────────────────────────────────────────────── */
+:root {
+  --bg:       #070710;
+  --card:     #0E0E1A;
+  --card2:    #13131F;
+  --border:   rgba(0,255,178,.12);
+  --accent:   #00FFB2;
+  --purple:   #7B61FF;
+  --danger:   #FF3B6B;
+  --amber:    #FFB800;
+  --text:     #E8E8F0;
+  --muted:    #7070A0;
+  --glow:     0 0 24px rgba(0,255,178,.14);
+  --glow-d:   0 0 24px rgba(255,59,107,.18);
+}
+
+/* ── Global ────────────────────────────────────────────────── */
+.stApp { background: var(--bg) !important; color: var(--text); }
+.main .block-container { padding-top: 1.5rem !important; max-width: 1200px; }
+
+/* ── Scrollbar ─────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track  { background: var(--bg); }
+::-webkit-scrollbar-thumb  { background: var(--border); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* ── Sidebar ───────────────────────────────────────────────── */
+[data-testid="stSidebar"] {
+  background: #09090F !important;
+  border-right: 1px solid var(--border);
+}
+[data-testid="stSidebar"] button {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  color: var(--muted) !important;
+  font-family: 'Space Mono', monospace !important;
+  font-size: .72rem !important;
+  text-align: left !important;
+  letter-spacing: .04em;
+  border-radius: 8px !important;
+  margin-bottom: 2px;
+  transition: all .18s ease;
+}
+[data-testid="stSidebar"] button:hover {
+  border-color: rgba(0,255,178,.25) !important;
+  color: var(--accent) !important;
+  background: rgba(0,255,178,.06) !important;
+}
+
+/* ── Header ────────────────────────────────────────────────── */
+header[data-testid="stHeader"] {
+  background: rgba(7,7,16,.96) !important;
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+
+/* ── Metric cards ──────────────────────────────────────────── */
+[data-testid="metric-container"] {
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 14px !important;
+  padding: 18px !important;
+  box-shadow: var(--glow);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+[data-testid="metric-container"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 32px rgba(0,255,178,.22);
+}
+[data-testid="metric-container"] [data-testid="metric-value"] {
+  font-family: 'Syne', sans-serif !important;
+  font-size: 2rem !important;
+  font-weight: 800 !important;
+  color: var(--accent) !important;
+}
+[data-testid="metric-container"] [data-testid="metric-label"] {
+  font-family: 'Space Mono', monospace !important;
+  font-size: .6rem !important;
+  letter-spacing: .12em !important;
+  text-transform: uppercase !important;
+  color: var(--muted) !important;
+}
+
+/* ── Buttons ───────────────────────────────────────────────── */
+.stButton > button {
+  background: transparent !important;
+  border: 1px solid var(--accent) !important;
+  color: var(--accent) !important;
+  font-family: 'Space Mono', monospace !important;
+  font-size: .72rem !important;
+  letter-spacing: .08em !important;
+  text-transform: uppercase !important;
+  border-radius: 8px !important;
+  padding: 10px 22px !important;
+  transition: all .18s ease !important;
+}
+.stButton > button:hover {
+  background: var(--accent) !important;
+  color: var(--bg) !important;
+  box-shadow: var(--glow) !important;
+}
+/* Primary button */
+.stButton > button[kind="primary"] {
+  background: var(--accent) !important;
+  color: var(--bg) !important;
+  font-weight: 700 !important;
+  box-shadow: var(--glow) !important;
+}
+.stButton > button[kind="primary"]:hover {
+  background: #00e6a0 !important;
+  box-shadow: 0 0 32px rgba(0,255,178,.4) !important;
+}
+
+/* ── Download button ───────────────────────────────────────── */
+[data-testid="stDownloadButton"] > button {
+  background: rgba(0,255,178,.1) !important;
+  border: 1px solid var(--accent) !important;
+  color: var(--accent) !important;
+  font-family: 'Space Mono', monospace !important;
+}
+
+/* ── Inputs ────────────────────────────────────────────────── */
+.stTextInput input,
+.stNumberInput input,
+.stTextArea textarea {
+  background: var(--card2) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+  color: var(--text) !important;
+  font-family: 'Inter', sans-serif !important;
+}
+.stTextInput input:focus,
+.stTextArea textarea:focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 1px var(--accent) !important;
+}
+
+/* ── Select / Dropdown ─────────────────────────────────────── */
+.stSelectbox [data-baseweb="select"] > div {
+  background: var(--card2) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+  color: var(--text) !important;
+}
+.stSelectbox [data-baseweb="select"] svg { color: var(--muted) !important; }
+
+/* ── Multiselect ───────────────────────────────────────────── */
+.stMultiSelect [data-baseweb="tag"] {
+  background: rgba(0,255,178,.12) !important;
+  border: 1px solid rgba(0,255,178,.35) !important;
+  color: var(--accent) !important;
+  border-radius: 6px !important;
+  font-family: 'Space Mono', monospace !important;
+  font-size: .65rem !important;
+}
+
+/* ── Sliders ───────────────────────────────────────────────── */
+[data-baseweb="slider"] [role="slider"] { background: var(--accent) !important; }
+[data-baseweb="slider"] [role="progressbar"] { background: var(--accent) !important; }
+[data-baseweb="slider"] [data-testid="stThumbValue"] {
+  color: var(--accent) !important;
+  font-family: 'Space Mono', monospace !important;
+  font-size: .65rem !important;
+}
+
+/* ── Checkbox ──────────────────────────────────────────────── */
+.stCheckbox label { color: var(--muted) !important; font-size: .82rem !important; }
+.stCheckbox [data-testid="stCheckbox"] span[aria-checked="true"] {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+
+/* ── Tabs ──────────────────────────────────────────────────── */
+.stTabs [data-baseweb="tab-list"] {
+  background: var(--card) !important;
+  border-radius: 12px !important;
+  border: 1px solid var(--border) !important;
+  gap: 4px;
+  padding: 4px;
+}
+.stTabs [data-baseweb="tab"] {
+  background: transparent !important;
+  border-radius: 8px !important;
+  color: var(--muted) !important;
+  font-family: 'Space Mono', monospace !important;
+  font-size: .68rem !important;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  padding: 8px 16px !important;
+  transition: all .15s ease;
+}
+.stTabs [aria-selected="true"] {
+  background: rgba(0,255,178,.1) !important;
+  color: var(--accent) !important;
+}
+
+/* ── Expander ──────────────────────────────────────────────── */
+.streamlit-expanderHeader {
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 12px !important;
+  color: var(--text) !important;
+  font-family: 'Space Mono', monospace !important;
+  font-size: .72rem !important;
+}
+.streamlit-expanderContent {
+  background: var(--card2) !important;
+  border: 1px solid var(--border) !important;
+  border-top: none !important;
+  border-radius: 0 0 12px 12px !important;
+}
+
+/* ── Alert boxes ───────────────────────────────────────────── */
+.stAlert {
+  border-radius: 12px !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: .88rem !important;
+}
+[data-testid="stNotification"] { border-radius: 12px !important; }
+
+/* ── Plotly charts ─────────────────────────────────────────── */
+.js-plotly-plot { border-radius: 14px; overflow: hidden; }
+
+/* ── File uploader ─────────────────────────────────────────── */
+[data-testid="stFileUploader"] {
+  background: var(--card) !important;
+  border: 2px dashed var(--border) !important;
+  border-radius: 14px !important;
+  transition: border-color .2s ease;
+}
+[data-testid="stFileUploader"]:hover {
+  border-color: var(--accent) !important;
+}
+
+/* ── Progress bar ──────────────────────────────────────────── */
+.stProgress [data-testid="stProgressBar"] > div {
+  background: var(--accent) !important;
+}
+
+/* ── Divider ───────────────────────────────────────────────── */
+hr { border-color: var(--border) !important; margin: 1.5rem 0 !important; }
+
+/* ── Code blocks ───────────────────────────────────────────── */
+.stCodeBlock pre {
+  background: #0A0A14 !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+  font-family: 'Space Mono', monospace !important;
+  font-size: .78rem !important;
+}
+
+/* ── Info / Warning / Error ────────────────────────────────── */
+[data-testid="stInfo"] {
+  background: rgba(0,255,178,.06) !important;
+  border-color: rgba(0,255,178,.25) !important;
+  color: #B0E8D8 !important;
+}
+[data-testid="stWarning"] {
+  background: rgba(255,184,0,.06) !important;
+  border-color: rgba(255,184,0,.25) !important;
+  color: #E8D4A0 !important;
+}
+[data-testid="stError"] {
+  background: rgba(255,59,107,.06) !important;
+  border-color: rgba(255,59,107,.25) !important;
+  color: #E8A0B0 !important;
+}
+[data-testid="stSuccess"] {
+  background: rgba(0,255,178,.06) !important;
+  border-color: rgba(0,255,178,.25) !important;
+  color: #B0E8D8 !important;
+}
+
+/* ── Spinner ───────────────────────────────────────────────── */
+.stSpinner > div > div {
+  border-top-color: var(--accent) !important;
+}
+
+/* ── Image ─────────────────────────────────────────────────── */
+.stImage img {
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+/* ── DataFrame / Table ─────────────────────────────────────── */
+.dataframe {
+  background: var(--card) !important;
+  border-radius: 10px;
+  font-family: 'Space Mono', monospace !important;
+  font-size: .72rem !important;
+}
+.dataframe th {
+  background: var(--card2) !important;
+  color: var(--accent) !important;
+  border-color: var(--border) !important;
+}
+.dataframe td {
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+
+/* ── Spinner text ──────────────────────────────────────────── */
+.stSpinner p {
+  color: var(--muted) !important;
+  font-family: 'Space Mono', monospace !important;
+  font-size: .72rem !important;
+}
