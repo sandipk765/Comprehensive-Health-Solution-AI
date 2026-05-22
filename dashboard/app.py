@@ -191,7 +191,8 @@ def sidebar():
 
         for page_key, hint in pages:
             key = page_key.split("  ")[1] if "  " in page_key else page_key
-            if st.button(page_key, key=f"nav_{key}", width="stretch", help=hint):
+            # REMOVED: width="stretch"
+            if st.button(page_key, key=f"nav_{key}", help=hint):
                 st.session_state.page = page_key
                 st.rerun()
 
@@ -340,7 +341,8 @@ def page_symptom(lang="en"):
                     )
 
     st.markdown("---")
-    if st.button(T("🔍  Predict Disease", lang), type="primary", width="stretch"):
+    # REMOVED: width="stretch"
+    if st.button(T("🔍  Predict Disease", lang), type="primary"):
         if len(selected_raw) < 2:
             st.warning(T("Please select at least 2 symptoms.", lang))
             return
@@ -446,7 +448,8 @@ def page_health_risk(lang="en"):
         alcohol_disp = st.selectbox(T("Alcohol", lang), yn_opts)
         alcohol = yn_en.get(alcohol_disp, alcohol_disp)
 
-    if st.button(T("⚡  Predict Health Risk", lang), type="primary", width="stretch"):
+    # REMOVED: width="stretch"
+    if st.button(T("⚡  Predict Health Risk", lang), type="primary"):
         act_map = {"Low": 1, "Moderate": 2, "High": 3}
         bmi_hr = bmi * hr / 100
         steps_s = steps / (sleep + 1)
@@ -538,7 +541,7 @@ def page_health_risk(lang="en"):
         fig.update_layout(
             paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", height=260
         )
-        st.plotly_chart(fig, width="stretch")
+        st.plotly_chart(fig, use_container_width=True)
 
 
 # ═══════════════════════════════════════
@@ -593,7 +596,8 @@ def page_climate(lang="en"):
                         else 0
                     )
 
-    if st.button(T("🌍  Predict Disease", lang), type="primary", width="stretch"):
+    # REMOVED: width="stretch"
+    if st.button(T("🌍  Predict Disease", lang), type="primary"):
         heat = temp * hum
         wchill = temp - wind * 0.1
         cont_vals = []
@@ -699,7 +703,8 @@ def page_nlp_nutrition(lang="en"):
     cols = st.columns(len(examples))
     for idx, (title, text) in enumerate(examples):
         with cols[idx]:
-            if st.button(title, key=f"ex_{idx}", width="stretch"):
+            # REMOVED: width="stretch"
+            if st.button(title, key=f"ex_{idx}"):
                 st.session_state.nlp_text_input = text
                 st.rerun()
 
@@ -725,7 +730,8 @@ def page_nlp_nutrition(lang="en"):
         elif wc > 0:
             st.warning(T("⚠️ More detail", lang))
 
-    if st.button(T("🔬  Analyse Text", lang), type="primary", width="stretch"):
+    # REMOVED: width="stretch"
+    if st.button(T("🔬  Analyse Text", lang), type="primary"):
         if wc < 5:
             st.warning(
                 T("Please describe your symptoms in more detail (5+ words).", lang)
@@ -846,7 +852,7 @@ def page_recommendations(lang="en"):
             height=250,
             margin=dict(l=20, r=20, t=50, b=20),
         )
-        st.plotly_chart(fig, width="stretch")
+        st.plotly_chart(fig, use_container_width=True)
 
         st.markdown(
             f"<div style='text-align:center; margin-top:-15px; margin-bottom:20px; font-family:Inter; color:{risk_color};'>{risk_text}</div>",
@@ -882,7 +888,8 @@ def page_recommendations(lang="en"):
     cols = st.columns(len(quick))
     for i, d in enumerate(quick):
         with cols[i]:
-            if st.button(d, key=f"q_{d}", width="stretch"):
+            # REMOVED: width="stretch"
+            if st.button(d, key=f"q_{d}"):
                 last = d
 
     disease = st.text_input(
@@ -1105,7 +1112,8 @@ def page_report(lang="en"):
         conf = st.session_state.get("last_confidence", 0.0)
         sym_list = []
 
-        if st.button(T("📄  Generate PDF Report", lang), type="primary", width="stretch"):
+        # REMOVED: width="stretch"
+        if st.button(T("📄  Generate PDF Report", lang), type="primary"):
             if not name.strip():
                 st.error(T("Enter patient name.", lang))
                 return
@@ -1190,7 +1198,7 @@ def page_report(lang="en"):
                     data=pdf_bytes,
                     file_name=os.path.basename(pdf_path),
                     mime="application/pdf",
-                    width="stretch",
+                    use_container_width=True,
                 )
 
                 try:
@@ -1215,10 +1223,10 @@ def page_report(lang="en"):
             search = st.text_input(T("🔍 Search by patient name", lang), "")
         with top_right:
             st.markdown("<div style='margin-top:28px'></div>", unsafe_allow_html=True)
+            # REMOVED: width="stretch"
             if st.button(
                 "🗑️ Delete All",
                 type="secondary",
-                width="stretch",
                 key="delete_all_btn",
             ):
                 st.session_state["delete_all_pending"] = True
